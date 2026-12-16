@@ -1,12 +1,13 @@
-# Takes a new version of orbitpack from npm to the formula. No other repository has a
-# credential for this one.
+# Takes a new version of orbitpack from npm to the formula. The release of orbitpack starts
+# it, with a token that cannot write here.
 
 name: update
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
+  # A second chance: GitHub can run a schedule many hours late.
+  schedule:
+    - cron: "13 */6 * * *"
 
 permissions: {}
 
