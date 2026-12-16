@@ -5,7 +5,7 @@ name: update
 
 on:
   schedule:
-    - cron: "13,43 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -90,16 +90,3 @@ jobs:
           git push
         env:
           VERSION: ${{ needs.formula.outputs.version }}
-
-  # GitHub turns a schedule off after 60 days without activity. Enabling it again restarts
-  # the count in practice, though GitHub does not document it.
-  keep-schedule:
-    name: keep-schedule
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: write
-    steps:
-      - run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
-        env:
-          GH_TOKEN: ${{ github.token }}
