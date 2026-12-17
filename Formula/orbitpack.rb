@@ -1,8 +1,8 @@
 class Orbitpack < Formula
   desc "Package AI agents into one versioned file"
   homepage "https://github.com/netunolabs/orbitpack"
-  url "https://registry.npmjs.org/orbitpack/-/orbitpack-0.1.0.tgz"
-  sha256 "809df0a63e1ec2e1eaf9259ec4bea1aa34ff619a680d89b7b363b0134ec53143"
+  url "https://registry.npmjs.org/orbitpack/-/orbitpack-0.2.0.tgz"
+  sha256 "196e9939d88f452ce39f4008c1d6e9c0f36b6ba8aeca9de297d2baa48c3384b0"
   license "MIT"
 
   depends_on "node"
